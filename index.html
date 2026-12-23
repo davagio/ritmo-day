@@ -1,38 +1,141 @@
 <!DOCTYPE html>
-<html lang="it">
+<html lang="it" data-lang="it">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ritmo Day · Privacy & Support</title>
-<style>
-  body { font: 17px/1.55 -apple-system, system-ui, sans-serif; max-width: 680px; margin: 48px auto; padding: 0 20px; color: #1c1c1e; }
-  h1 { font-size: 32px; margin-bottom: 4px; } h2 { margin-top: 36px; font-size: 21px; } h3 { font-size: 17px; margin-bottom: 4px; }
-  .muted { color: #6e6e73; } hr { border: 0; border-top: 1px solid #e5e5ea; margin: 40px 0; }
-</style>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Ritmo Day</title>
+<meta name="description" content="Ritmo Day trova un orario per le cose che devi fare. Per iPhone e iPad, gratis.">
+<meta name="theme-color" content="#CFE8FF">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="stylesheet" href="style.css">
+<script src="script.js" defer></script>
 </head>
 <body>
-<h1>Ritmo Day</h1>
-<p class="muted">Privacy Policy & Support · Updated December 2026</p>
 
-<h2 id="privacy">Privacy Policy</h2>
-<h3>On your device</h3>
-<p>Ritmo Day stores tasks, preferences and feedback counts on your device. It does not send this information to the developer, advertisers or analytics services. No account is required.</p>
-<h3>Optional access</h3>
-<p>With your permission, Ritmo Day reads sleep duration, stages and time awake from Health to estimate energy, and reads today’s calendar events to find free time. It never writes to Health or Calendar. Health data is never used for advertising and never leaves your device.</p>
-<p>When available, Apple Intelligence uses task details, free time and sleep estimates on your device. Otherwise, local rules create the plan.</p>
-<h3>Your choices</h3>
-<p>Turn off either source in Personalize Your Plan or revoke access in iOS Settings. Deleting the app removes its local data without deleting records from Health or Calendar.</p>
+<header class="scene" data-mood="best">
+  <nav>
+    <a class="name" href="#"><img src="icon.png" alt="" width="36" height="36">Ritmo Day</a>
+    <span class="languages">
+      <button type="button" data-set-lang="it" lang="it">Italiano</button>
+      <button type="button" data-set-lang="en" lang="en">English</button>
+    </span>
+  </nav>
 
-<h2 id="support">Support</h2>
-<p>Questions or feedback? Write to <a href="mailto:davanzogiovy@gmail.com">davanzogiovy@gmail.com</a>.</p>
+  <div class="intro">
+    <h1 lang="it">Ogni cosa alla sua ora</h1>
+    <h1 lang="en">Everything in its own time</h1>
+    <p lang="it">Tu scrivi cosa devi fare. Ritmo Day trova quando, tra i tuoi impegni e la tua energia.</p>
+    <p lang="en">You write what you need to do. Ritmo Day finds when, around your events and your energy.</p>
+    <p class="get">
+      <a class="button" lang="it" href="https://apps.apple.com/it/app/id6848697917">Scarica da App Store</a>
+      <a class="button" lang="en" href="https://apps.apple.com/app/id6848697917">Get it on the App Store</a>
+      <span lang="it">Gratis, per iPhone e iPad</span>
+      <span lang="en">Free, for iPhone and iPad</span>
+    </p>
+  </div>
 
-<hr>
+  <div class="day">
+    <svg id="sun" viewBox="-60 -60 120 120" aria-hidden="true">
+      <g class="rays"><path d="M0-56V-46M0 56V46M-56 0H-46M56 0H46M-40-40-33-33M40 40 33 33M40-40 33-33M-40 40-33 33"/></g>
+      <circle r="36"/>
+      <g class="face"><path id="eyes"/><path id="mouth"/></g>
+    </svg>
+    <svg class="land" viewBox="0 0 1000 300" preserveAspectRatio="none" aria-hidden="true"><path id="hill" d="M0 300V170C90 150 120 60 240 60S420 210 520 210 620 100 700 100 860 250 1000 250V300Z"/></svg>
+    <input id="hour" type="range" min="7" max="23" step="0.25" value="10">
+  </div>
+</header>
 
-<h2>Informativa sulla privacy</h2>
-<p>Ritmo Day salva attività, preferenze e valutazioni solo sul dispositivo. Non invia questi dati allo sviluppatore, a inserzionisti o a servizi di analisi. Non serve un account.</p>
-<p>Con il tuo permesso, legge da Salute durata e fasi del sonno per stimare l’energia, e da Calendario gli impegni di oggi per trovare il tempo libero. Non scrive mai in Salute o Calendario. I dati sanitari non lasciano il dispositivo.</p>
-<p>Puoi disattivare le fonti in Personalizza il piano o revocare l’accesso nelle Impostazioni di iOS. Eliminando l’app si eliminano i suoi dati locali.</p>
-<h2>Supporto</h2>
-<p>Domande o suggerimenti: <a href="mailto:davanzogiovy@gmail.com">davanzogiovy@gmail.com</a>.</p>
+<main>
+  <section class="ground">
+    <p id="advice" aria-live="polite"></p>
+    <p class="small" lang="it">Trascina il sole. È l’esempio di chi si sveglia alle 7: una stima, non un parere medico.</p>
+    <p class="small" lang="en">Drag the sun. This is the example of someone who wakes up at 7: an estimate, not medical advice.</p>
+  </section>
+
+  <section class="next">
+    <picture lang="it"><img src="app-it.webp" width="598" height="1300" loading="lazy" alt="La schermata Nuova attività: scrivendo Palestra domani alle 18, durata, tipo e orario sono già compilati."></picture>
+    <picture lang="en"><img src="app-en.webp" width="598" height="1300" loading="lazy" alt="The New Task screen: typing Gym tomorrow at 6 pm fills in duration, kind and time."></picture>
+    <div>
+      <h2 lang="it">In arrivo con la versione 1.2</h2>
+      <h2 lang="en">Coming in version 1.2</h2>
+      <dl lang="it">
+        <dt>Scrivi come parli</dt><dd>“Palestra domani alle 18” basta e avanza.</dd>
+        <dt>Le ore buone alle cose difficili</dt><dd>Vedi la tua energia ora per ora, e il piano la segue.</dd>
+        <dt>Troppo per oggi?</dt><dd>Ti dice cosa può aspettare domani, e perché.</dd>
+        <dt>Anche al polso</dt><dd>Con Apple Watch spunti le attività senza tirare fuori il telefono.</dd>
+      </dl>
+      <dl lang="en">
+        <dt>Write it like you’d say it</dt><dd>“Gym tomorrow at 6 pm” is all it needs.</dd>
+        <dt>Good hours for hard things</dt><dd>See your energy hour by hour. The plan follows it.</dd>
+        <dt>Too much for today?</dt><dd>It tells you what can wait until tomorrow, and why.</dd>
+        <dt>On your wrist, too</dt><dd>Check off tasks on Apple Watch and leave the phone in your pocket.</dd>
+      </dl>
+    </div>
+  </section>
+
+  <section id="support" class="support">
+    <h2 lang="it">Qualcosa non va?</h2>
+    <h2 lang="en">Something not working?</h2>
+    <p lang="it">Scrivi a <a href="mailto:davanzogiovy@gmail.com">davanzogiovy@gmail.com</a>. Se puoi, aggiungi il modello di iPhone e cosa stavi facendo.</p>
+    <p lang="en">Write to <a href="mailto:davanzogiovy@gmail.com">davanzogiovy@gmail.com</a>. If you can, add your iPhone model and what you were doing.</p>
+    <dl lang="it">
+      <dt>Non vedo le ore di sonno</dt><dd>Apri Salute, tocca la tua foto, poi App, e controlla che Ritmo Day possa leggere il sonno.</dd>
+      <dt>Non vedo gli impegni</dt><dd>In Impostazioni di iPhone, apri Ritmo Day e consenti l’accesso completo al calendario.</dd>
+    </dl>
+    <dl lang="en">
+      <dt>I can’t see my sleep</dt><dd>Open Health, tap your picture, then Apps, and check that Ritmo Day can read sleep.</dd>
+      <dt>I can’t see my events</dt><dd>In iPhone Settings, open Ritmo Day and allow full access to your calendar.</dd>
+    </dl>
+  </section>
+
+  <section id="privacy" class="privacy">
+    <article lang="it">
+      <h2>Informativa sulla privacy</h2>
+      <p class="lead">I tuoi dati restano sul tuo dispositivo. Non ci sono account, pubblicità o statistiche, e lo sviluppatore non riceve nulla.</p>
+      <h3>Cosa salva l’app</h3>
+      <p>Attività, orari e preferenze, solo sul tuo dispositivo. Le attività e le preferenze fanno parte dei normali backup di iPhone. Il piano della giornata e la risposta su quanta energia hai restano fuori dai backup.</p>
+      <h3>Cosa legge, se vuoi</h3>
+      <p>Da Salute legge quanto hai dormito nell’ultima settimana e l’ora del risveglio, per stimare l’energia. Da Calendario legge gli impegni di oggi, per trovare il tempo libero. Lo chiede solo quando attivi queste opzioni e non scrive mai in Salute o in Calendario. I dati di Salute non vengono usati per la pubblicità e non lasciano i tuoi dispositivi.</p>
+      <h3>Apple Intelligence</h3>
+      <p>Quando è disponibile, legge sul dispositivo il nome di una nuova attività per suggerire durata e tipo. Il piano nasce da regole fisse.</p>
+      <h3>Apple Watch</h3>
+      <p>iPhone invia all’app per Apple Watch solo le attività e i loro orari, non i dati sul sonno.</p>
+      <h3>Se usi la versione 1.1</h3>
+      <p>Quella versione legge anche le fasi del sonno e il tempo da svegli, e può usare Apple Intelligence sul dispositivo per creare il piano, con i dettagli delle attività, il tempo libero e la stima del sonno. Non ha l’app per Apple Watch e nei backup include anche il piano.</p>
+      <h3>Le tue scelte</h3>
+      <p>Puoi disattivare Sonno e Calendario nell’app o togliere il permesso nelle Impostazioni di iPhone. Se elimini l’app, elimini i suoi dati. Salute e Calendario restano come sono.</p>
+      <h3>Questo sito</h3>
+      <p>Non usa cookie né statistiche. È ospitato da GitHub, che come ogni server riceve l’indirizzo IP di chi lo visita.</p>
+      <p class="small">Aggiornata il 23 dicembre 2026. Per domande sulla privacy: <a href="mailto:davanzogiovy@gmail.com">davanzogiovy@gmail.com</a>.</p>
+    </article>
+    <article lang="en">
+      <h2>Privacy policy</h2>
+      <p class="lead">Your data stays on your device. There are no accounts, ads or analytics, and the developer receives nothing.</p>
+      <h3>What the app saves</h3>
+      <p>Tasks, times and preferences, only on your device. Tasks and preferences are part of your normal iPhone backups. The day’s plan and your answer about how you feel stay out of backups.</p>
+      <h3>What it reads, if you want</h3>
+      <p>From Health, how long you slept over the past week and when you woke up, to estimate your energy. From Calendar, today’s events, to find free time. It asks only when you turn these options on, and never writes to Health or Calendar. Health data is not used for advertising and never leaves your devices.</p>
+      <h3>Apple Intelligence</h3>
+      <p>When available, it reads the name of a new task on your device to suggest its duration and kind. Fixed rules create the plan.</p>
+      <h3>Apple Watch</h3>
+      <p>iPhone sends the Apple Watch app only your tasks and their times, not your sleep data.</p>
+      <h3>If you use version 1.1</h3>
+      <p>That version also reads sleep stages and time awake, and can use Apple Intelligence on your device to create the plan, with task details, free time and the sleep estimate. It has no Apple Watch app, and its backups also include the plan.</p>
+      <h3>Your choices</h3>
+      <p>Turn off Sleep and Calendar in the app, or remove the permission in iPhone Settings. Deleting the app deletes its data. Health and Calendar stay as they are.</p>
+      <h3>This website</h3>
+      <p>It uses no cookies or analytics. It is hosted by GitHub, which, like any server, receives the IP address of its visitors.</p>
+      <p class="small">Updated December 23, 2026. Privacy questions: <a href="mailto:davanzogiovy@gmail.com">davanzogiovy@gmail.com</a>.</p>
+    </article>
+  </section>
+</main>
+
+<footer>
+  <p lang="it">Fatto da Giovanni D’Avanzo. <a href="#privacy">Privacy</a> <a href="#support">Supporto</a></p>
+  <p lang="en">Made by Giovanni D’Avanzo. <a href="#privacy">Privacy</a> <a href="#support">Support</a></p>
+</footer>
 </body>
 </html>

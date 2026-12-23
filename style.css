@@ -1,0 +1,108 @@
+/* A small landscape: the hill is the app icon's wave, the sky follows the hour. */
+:root {
+  --ink: #1d1858;
+  --hill: #4a3fd4;
+  --page: #ffffff;
+  --text: #1d1858;
+  --soft: #575382;
+  --link: #3f34c9;
+  --round: ui-rounded, "SF Pro Rounded", "Arial Rounded MT Bold", "Nunito", system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--page); color: var(--text); font: 1.125rem/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; }
+
+/* One language at a time. Without JavaScript the page stays in Italian. */
+html[data-lang="it"] [lang="en"]:not(button),
+html[data-lang="en"] [lang="it"]:not(button) { display: none; }
+
+a { color: var(--link); text-underline-offset: 0.15em; }
+:focus-visible { outline: 3px solid var(--link); outline-offset: 3px; border-radius: 4px; }
+h1, h2, dt { font-family: var(--round); text-wrap: balance; }
+
+/* Sky */
+.scene { --sky: #cfe8ff; background: var(--sky); color: var(--ink); overflow: hidden; transition: background-color 0.6s, color 0.6s; }
+.scene[data-mood="wake"] { --sky: #ffd9cf; }
+.scene[data-mood="best"] { --sky: #cfe8ff; }
+.scene[data-mood="dip"] { --sky: #fff0a8; }
+.scene[data-mood="second"] { --sky: #ffd59a; }
+.scene[data-mood="night"] { --sky: #1b1749; color: #fff; }
+.scene a:not(.button), .scene button { color: inherit; }
+.scene :focus-visible { outline-color: currentColor; }
+
+nav, .intro { max-width: 68rem; margin: 0 auto; padding: 0 1.5rem; }
+nav { display: flex; justify-content: space-between; align-items: center; padding-top: 1.25rem; }
+.name { display: flex; align-items: center; gap: 0.6rem; font: 600 1.125rem var(--round); text-decoration: none; }
+.name img { border-radius: 9px; }
+.languages button { min-height: 44px; padding: 0 0.6rem; border: 0; background: none; font: inherit; font-size: 1rem; cursor: pointer; }
+.languages button[aria-pressed="true"] { font-weight: 600; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.35em; }
+
+.intro { position: relative; z-index: 1; padding-top: clamp(1.75rem, 4vw, 3rem); pointer-events: none; }
+.intro a { pointer-events: auto; }
+h1 { margin: 0; max-width: 12ch; font-size: clamp(2.75rem, 7.5vw, 5.25rem); font-weight: 700; line-height: 1; letter-spacing: -0.025em; }
+.intro p { max-width: 32rem; margin: 1.25rem 0 0; font-size: clamp(1.125rem, 2.2vw, 1.375rem); line-height: 1.4; }
+.intro .get { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.1rem; max-width: none; margin-top: 1.75rem; font-size: 1rem; }
+.button { padding: 0.8rem 1.4rem; border-radius: 999px; background: var(--ink); color: #fff; font: 600 1.0625rem var(--round); text-decoration: none; }
+.button:hover { background: var(--hill); }
+.scene[data-mood="night"] .button { background: #fff; color: var(--ink); }
+
+/* The day */
+.day { position: relative; height: clamp(15rem, 31vw, 23rem); margin-top: -2.25rem; }
+.land { position: absolute; inset: 0; width: 100%; height: 100%; }
+#hill { fill: var(--hill); }
+#sun { position: absolute; left: 0; top: 0; width: clamp(84px, 11vw, 124px); aspect-ratio: 1; pointer-events: none; will-change: transform; }
+#sun circle { fill: #ffc02e; transition: fill 0.6s; }
+#sun path { fill: none; stroke: var(--ink); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+#sun .rays path { stroke: #ffc02e; stroke-width: 6; transition: opacity 0.4s; }
+.scene[data-mood="second"] #sun circle { fill: #ff8f3a; }
+.scene[data-mood="second"] #sun .rays path { stroke: #ff8f3a; }
+.scene[data-mood="night"] #sun circle { fill: #e9e6ff; }
+.scene[data-mood="night"] #sun .rays path { opacity: 0; }
+/* The real control: a slider over the whole landscape, so touch, mouse and keyboard all work. */
+#hour { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: grab; touch-action: pan-y; }
+#hour:active { cursor: grabbing; }
+.day:has(#hour:focus-visible) #sun { outline: 3px solid currentColor; border-radius: 50%; }
+
+/* Inside the hill */
+.ground { position: relative; margin-top: -3px; padding: 0.5rem 1.5rem 4rem; background: var(--hill); color: #fff; }
+.ground p { max-width: 65rem; margin: 0 auto; }
+#advice { min-height: 2.5em; font: 600 clamp(1.5rem, 4vw, 2.5rem)/1.22 var(--round); letter-spacing: -0.01em; text-wrap: balance; }
+.ground .small { margin-top: 0.9rem; font-size: 1rem; color: #dedbff; }
+
+/* What is coming */
+.next { display: grid; grid-template-columns: minmax(0, 20rem) minmax(0, 1fr); align-items: end; gap: clamp(2rem, 7vw, 6rem); max-width: 62rem; margin: 0 auto; padding: clamp(3.5rem, 9vw, 7rem) 1.5rem 0; border-bottom: 3px solid var(--ink); }
+.next > div { align-self: center; padding-bottom: 1.5rem; }
+/* Only the top of the phone, where things happen. */
+.next img { display: block; width: 100%; height: auto; aspect-ratio: 598 / 850; object-fit: cover; object-position: top; border: solid var(--ink); border-width: 9px 9px 0; border-radius: 3rem 3rem 0 0; }
+h2 { margin: 0 0 1.5rem; font-size: clamp(1.75rem, 4.4vw, 2.75rem); line-height: 1.1; letter-spacing: -0.02em; }
+dl { margin: 0; }
+dt { font-size: 1.25rem; font-weight: 600; line-height: 1.3; }
+dd { margin: 0.2rem 0 1.4rem; max-width: 34rem; color: var(--soft); }
+
+/* Support and privacy: plain text, easy to read */
+.support, .privacy { max-width: 62rem; margin: 0 auto; padding: 0 1.5rem clamp(3rem, 8vw, 5.5rem); }
+.support { padding-top: clamp(3.5rem, 9vw, 6rem); }
+.support p { max-width: 38rem; margin: 0 0 2rem; }
+.support dt { font-size: 1.125rem; }
+.privacy p { max-width: 42rem; margin: 0 0 1.4rem; }
+.privacy .lead { font-size: 1.375rem; line-height: 1.4; }
+.privacy h3 { margin: 0 0 0.2rem; font: 600 1.125rem var(--round); }
+.privacy .small, footer { color: var(--soft); font-size: 1rem; }
+footer { padding: 1.5rem; border-top: 1px solid color-mix(in srgb, var(--soft) 30%, transparent); }
+footer p { max-width: 59rem; margin: 0 auto; }
+footer a { margin-left: 0.9rem; }
+
+@media (max-width: 44rem) {
+  .next { grid-template-columns: 1fr; }
+  .next picture { order: 2; justify-self: center; max-width: 17rem; }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root { --page: #121031; --text: #f1f0ff; --soft: #b5b1dc; --link: #b3acff; }
+  .next, .next img { border-color: #4a43a8; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}
